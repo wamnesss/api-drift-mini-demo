@@ -1,0 +1,43 @@
+openapi: 3.0.3
+info:
+  title: Mini Product API
+  version: 1.0.0
+paths:
+  /health:
+    get:
+      responses:
+        '200':
+          description: Health response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /product:
+    get:
+      responses:
+        '200':
+          description: Product response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+    Product:
+      type: object
+      required: [id, name, price, in_stock]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: number
+        in_stock:
+          type: boolean

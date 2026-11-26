@@ -1,0 +1,20 @@
+{
+  "openapi.yaml": [],
+  "openapi-drift.yaml": [
+    {
+      "endpoint": "GET /health",
+      "category": "ghost_endpoint",
+      "location": "endpoint"
+    },
+    {
+      "endpoint": "GET /product",
+      "category": "type_drift",
+      "location": "response.200.schema.id"
+    },
+    {
+      "endpoint": "GET /product",
+      "category": "additive_drift",
+      "location": "response.200.schema.name"
+    }
+  ]
+}
